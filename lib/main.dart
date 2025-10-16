@@ -9,7 +9,6 @@ double screenWidth(BuildContext context) => MediaQuery.of(context).size.width;
 double screenHeight(BuildContext context) => MediaQuery.of(context).size.height;
 
 void main() {
-
   runApp(MaterialApp(home: MyApp(), debugShowCheckedModeBanner: false));
 }
 
@@ -25,11 +24,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    final List<Widget> screens = [
-      Home_Page(),
-      const FavoritesScreen(),
-
-    ];
+    final List<Widget> screens = [Home_Page(), const FavoritesScreen()];
     void onItemTapped(int index) {
       setState(() {
         _selectedIndex = index;
@@ -52,7 +47,6 @@ class _MyAppState extends State<MyApp> {
             icon: Icon(Icons.favorite_border),
             label: 'Favorites',
           ),
-          
         ],
       ),
     );

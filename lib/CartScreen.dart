@@ -39,15 +39,14 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: Color(0xFF006699),
         elevation: 0,
         centerTitle: true,
         toolbarHeight: screenHeight(context) * 0.1,
-        // custom leading to match the circular back button in the design
 
+        // custom leading to match the circular back button in the design
         title: Text(
           'Cart',
           style: TextStyle(
@@ -179,14 +178,16 @@ class _CartScreenState extends State<CartScreen> {
                                           ),
                                         ),
                                         Container(
-                                              margin: EdgeInsetsDirectional.only(
-                                                end: screenWidth(context) * 0.02,),
-                                              width: screenWidth(context) * 0.1,
+                                          margin: EdgeInsetsDirectional.only(
+                                            end: screenWidth(context) * 0.02,
+                                          ),
+                                          width: screenWidth(context) * 0.1,
                                           child: IconButton(
                                             style: ElevatedButton.styleFrom(
                                               overlayColor: Colors.redAccent,
 
-                                              backgroundColor: Colors.transparent,
+                                              backgroundColor:
+                                                  Colors.transparent,
                                               shadowColor: Colors.transparent,
                                             ),
                                             onPressed: () {
@@ -198,7 +199,8 @@ class _CartScreenState extends State<CartScreen> {
                                             icon: Icon(
                                               Icons.delete_outline_rounded,
                                               color: Color(0xFF9A0000),
-                                              size: (screenWidth(context) * 0.05),
+                                              size:
+                                                  (screenWidth(context) * 0.05),
                                             ),
                                           ),
                                         ),
