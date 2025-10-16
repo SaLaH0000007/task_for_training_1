@@ -45,31 +45,7 @@ class _CartScreenState extends State<CartScreen> {
         centerTitle: true,
         toolbarHeight: screenHeight(context) * 0.1,
         // custom leading to match the circular back button in the design
-        leading: cartItems.isEmpty
-            ? null
-            : Container(
-                margin: EdgeInsets.only(left: screenWidth(context) * 0.027),
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    side: const BorderSide(
-                      color: Color.fromARGB(221, 255, 255, 255),
-                      width: 3,
-                    ),
-                    shape: const CircleBorder(),
-                    shadowColor: Colors.transparent,
-                    backgroundColor: Colors.transparent,
-                    padding: EdgeInsets.all(screenWidth(context) * 0.02),
-                  ),
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: Icon(
-                    Icons.arrow_back_ios_new,
-                    color: const Color.fromARGB(221, 255, 255, 255),
-                    size: screenWidth(context) * 0.065,
-                  ),
-                ),
-              ),
+
         title: Text(
           'Cart',
           style: TextStyle(
