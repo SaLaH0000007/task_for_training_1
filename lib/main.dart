@@ -28,7 +28,7 @@ class _MyAppState extends State<MyApp> {
     final List<Widget> screens = [
       Home_Page(),
       const FavoritesScreen(),
-      CartScreen(cartItems: []),
+
     ];
     void onItemTapped(int index) {
       setState(() {
@@ -52,10 +52,7 @@ class _MyAppState extends State<MyApp> {
             icon: Icon(Icons.favorite_border),
             label: 'Favorites',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.shopping_cart_outlined),
-            label: 'Cart',
-          ),
+          
         ],
       ),
     );

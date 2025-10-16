@@ -15,14 +15,24 @@ class CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<CartScreen> {
   final List<Product> cartItems;
-  List<double> listOfPrice = [];
-  double totalPrice = 0;
 
-  // void calTotalPrice(double price) {
-  //
-  //     totalPrice+=price;
-  //
-  // }
+  void calculateTotalPrice() {
+    double sum = 0;
+    for (var item in cartItems) {
+      sum += item.price;
+    }
+    setState(() {
+      totalPrice = sum;
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    calculateTotalPrice();
+  }
+
+  double totalPrice = 0;
 
   _CartScreenState({required this.cartItems});
 
@@ -83,7 +93,7 @@ class _CartScreenState extends State<CartScreen> {
               padding: EdgeInsets.all(screenWidth(context) * 0.02),
             ),
             onPressed: () {
-              Navigator.pop(
+              Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(builder: (context) => MyApp()),
               );
@@ -97,6 +107,7 @@ class _CartScreenState extends State<CartScreen> {
         ],
         iconTheme: const IconThemeData(color: Colors.black),
       ),
+
       // body: Center(
       //   child: Column(
       //     children: [
@@ -112,80 +123,120 @@ class _CartScreenState extends State<CartScreen> {
       // ),
       body: cartItems.isEmpty
           ? const Center(child: Text("Your cart is empty"))
-          : ListView.builder(
-              itemCount: cartItems.length,
-              itemBuilder: (context, index) {
-
-
-                return Center(
-                  child: ListTile(
-                    title: Container(
-                      height: screenHeight(context) * 0.14,
-                      width: screenWidth(context) * 0.9,
-                      decoration: BoxDecoration(
-
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            margin: EdgeInsetsDirectional.only(
-                              start: screenWidth(context) * 0.02,
-                            ),
-                            padding: EdgeInsetsDirectional.all(
-                              screenWidth(context) * 0.02,
-                            ),
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: Color(0xC3474747),
-                                width: .9,
+          : Padding(
+              padding: EdgeInsetsDirectional.only(
+                bottom: screenHeight(context) * 0.165,
+              ),
+              child: ListView.builder(
+                itemCount: cartItems.length,
+                itemBuilder: (context, index) {
+                  print("$totalPrice");
+                  return Center(
+                    child: ListTile(
+                      title: Container(
+                        height: screenHeight(context) * 0.14,
+                        width: screenWidth(context) * 0.9,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              margin: EdgeInsetsDirectional.only(
+                                start: screenWidth(context) * 0.02,
                               ),
-                              borderRadius: BorderRadius.circular(15),
-                              shape: BoxShape.rectangle,
+                              padding: EdgeInsetsDirectional.all(
+                                screenWidth(context) * 0.02,
+                              ),
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: Color(0xC3474747),
+                                  width: .9,
+                                ),
+                                borderRadius: BorderRadius.circular(15),
+                                shape: BoxShape.rectangle,
+                              ),
+                              alignment: Alignment.center,
+                              width: screenWidth(context) * 0.3,
+                              child: Image.network("${cartItems[index].image}"),
                             ),
-                            alignment: Alignment.center,
-                            width: screenWidth(context) * 0.3,
-                            child: Image.network("${cartItems[index].image}"),
-                          ),
-                          Container(
-                            padding: EdgeInsetsDirectional.only(
-                              start:  screenWidth(context) * 0.02,
-                            ),
-                            width: screenWidth(context) * 0.5,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "${cartItems[index].title}",
-                                  softWrap: true,
-                                  overflow: TextOverflow.visible,
-                                  maxLines: 2,
-                                  style: TextStyle(
-                                    fontFamily: "Inter",
-                                    fontSize: (screenWidth(context) * 0.057),
+                            Container(
+                              padding: EdgeInsetsDirectional.only(
+                                start: screenWidth(context) * 0.02,
+                              ),
+                              width: screenWidth(context) * 0.5,
+                              height: screenHeight(context) * 0.14,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "${cartItems[index].title}",
+                                    softWrap: true,
+                                    overflow: TextOverflow.visible,
+                                    maxLines: 2,
+                                    style: TextStyle(
+                                      fontFamily: "Inter",
+                                      fontSize: (screenWidth(context) * 0.057),
+                                    ),
                                   ),
 
-                                ),
+                                  Container(
+                                    height: screenHeight(context) * 0.04,
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          "\$${cartItems[index].price.toString()}",
+                                          style: TextStyle(
+                                            fontFamily: "Inter",
+                                            fontSize:
+                                                (screenWidth(context) * 0.04),
+                                          ),
+                                        ),
+                                        Container(
+                                              margin: EdgeInsetsDirectional.only(
+                                                end: screenWidth(context) * 0.02,),
+                                              width: screenWidth(context) * 0.1,
+                                          child: IconButton(
+                                            style: ElevatedButton.styleFrom(
+                                              overlayColor: Colors.redAccent,
 
-                                Text(
-                                  "\$${cartItems[index].price.toString()}",
-                                  style: TextStyle(
-                                    fontFamily: "Inter",
-                                    fontSize: (screenWidth(context) * 0.04),
+                                              backgroundColor: Colors.transparent,
+                                              shadowColor: Colors.transparent,
+                                            ),
+                                            onPressed: () {
+                                              setState(() {
+                                                cartItems.removeAt(index);
+                                                calculateTotalPrice();
+                                              });
+                                            },
+                                            icon: Icon(
+                                              Icons.delete_outline_rounded,
+                                              color: Color(0xFF9A0000),
+                                              size: (screenWidth(context) * 0.05),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
 
       bottomSheet: cartItems.isEmpty

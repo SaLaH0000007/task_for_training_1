@@ -89,7 +89,7 @@ class _Home_PageState extends State<Home_Page> {
               padding: EdgeInsets.all(screenWidth(context) * 0.02),
             ),
             onPressed: () {
-              Navigator.push(
+              Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
                   builder: (context) => CartScreen(cartItems: cart),
