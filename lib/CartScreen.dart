@@ -39,7 +39,9 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         backgroundColor: Color(0xFF006699),
         elevation: 0,
         centerTitle: true,
