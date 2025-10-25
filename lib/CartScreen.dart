@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:task_for_training_1/home_page.dart';
 import 'package:task_for_training_1/main.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:task_for_training_1/product_model.dart';
 
 class CartScreen extends StatefulWidget {
@@ -70,10 +68,7 @@ class _CartScreenState extends State<CartScreen> {
               padding: EdgeInsets.all(screenWidth(context) * 0.02),
             ),
             onPressed: () {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => MyApp()),
-              );
+              Navigator.pop(context);
             },
             child: Icon(
               Icons.home_outlined,

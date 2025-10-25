@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:task_for_training_1/FavoritesScreen.dart';
-import 'package:task_for_training_1/CartScreen.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:task_for_training_1/home_page.dart';
+import 'package:task_for_training_1/splash_screen.dart';
+
 
 double screenWidth(BuildContext context) => MediaQuery.of(context).size.width;
 
 double screenHeight(BuildContext context) => MediaQuery.of(context).size.height;
 
 void main() {
-  runApp(MaterialApp(home: MyApp(), debugShowCheckedModeBanner: false));
+  runApp(MaterialApp(home: SplashScreen(), debugShowCheckedModeBanner: false));
 }
 
 class MyApp extends StatefulWidget {

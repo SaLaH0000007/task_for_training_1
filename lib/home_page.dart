@@ -89,7 +89,7 @@ class _Home_PageState extends State<Home_Page> {
               padding: EdgeInsets.all(screenWidth(context) * 0.02),
             ),
             onPressed: () {
-              Navigator.pushReplacement(
+              Navigator.push(
                 context,
                 MaterialPageRoute(
                   builder: (context) => CartScreen(cartItems: cart),
@@ -112,6 +112,7 @@ class _Home_PageState extends State<Home_Page> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+
               // ====== LOCATION CONTAINER ======
               Container(
                 padding: EdgeInsets.symmetric(
@@ -255,7 +256,7 @@ class _Home_PageState extends State<Home_Page> {
                               ),
                             ),
                           ),
-                          SizedBox(height: screenHeight(context) * 0.007),
+                          SizedBox(height: screenHeight(context) * 0.0067),
                           Text(
                             brand['name']!,
                             style: TextStyle(
