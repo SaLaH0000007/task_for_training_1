@@ -321,7 +321,7 @@ class _Home_PageState extends State<Home_Page> {
                                 ),
                                 child: Stack(
                                   children: [
-                                    Image.network(
+                                     Image.network(
                                       product.image,
                                       fit: BoxFit.cover,
                                       width: double.infinity,
