@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:task_for_training_1/main.dart';
+import 'package:task_for_training_1/mobel/favorite.dart';
 import 'api_service.dart';
 import 'package:task_for_training_1/CartScreen.dart';
 import 'product_model.dart';
@@ -13,6 +15,7 @@ class Home_Page extends StatefulWidget {
 
 class _Home_PageState extends State<Home_Page> {
   List<Product> cart = [];
+  final List<Product> favoriteItems = [];
 
   final ApiService apiService = ApiService();
 
@@ -112,7 +115,6 @@ class _Home_PageState extends State<Home_Page> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               // ====== LOCATION CONTAINER ======
               Container(
                 padding: EdgeInsets.symmetric(
@@ -321,37 +323,80 @@ class _Home_PageState extends State<Home_Page> {
                                 ),
                                 child: Stack(
                                   children: [
-                                     Image.network(
+                                    Image.network(
                                       product.image,
                                       fit: BoxFit.cover,
                                       width: double.infinity,
                                     ),
                                     Container(
-                                      child: ElevatedButton(
-                                        style: ElevatedButton.styleFrom(
-                                          shape: const CircleBorder(),
-                                          shadowColor: Colors.transparent,
-                                          backgroundColor: Color(0xFF006699),
-                                          padding: EdgeInsets.all(
-                                            screenWidth(context) * 0.02,
-                                          ),
-                                        ),
-                                        onPressed: () {
-                                          cart.add(product);
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
 
-                                          print(cart.length);
-                                        },
-                                        child: Icon(
-                                          color: Color.fromARGB(
-                                            255,
-                                            255,
-                                            255,
-                                            255,
+                                        children: [
+                                          ElevatedButton(
+                                            style: ElevatedButton.styleFrom(
+                                              shape: const CircleBorder(),
+                                              shadowColor: Colors.transparent,
+                                              backgroundColor: Color(
+                                                0xFF006699,
+                                              ),
+                                              padding: EdgeInsets.all(
+                                                screenWidth(context) * 0.02,
+                                              ),
+                                            ),
+                                            onPressed: () {
+                                              cart.add(product);
+
+                                              print(cart.length);
+                                            },
+                                            child: Icon(
+                                              color: Color.fromARGB(
+                                                255,
+                                                255,
+                                                255,
+                                                255,
+                                              ),
+                                              Icons.add_shopping_cart,
+                                              size: screenWidth(context) * 0.06,
+                                              fontWeight: FontWeight.w500,
+                                            ),
                                           ),
-                                          Icons.add_shopping_cart,
-                                          size: screenWidth(context) * 0.06,
-                                          fontWeight: FontWeight.w500,
-                                        ),
+                                          Consumer<favorite>(
+                                            builder: (context,favorite, child) {
+                                              return ElevatedButton(
+                                                style: ElevatedButton.styleFrom(
+                                                  shape: const CircleBorder(),
+                                                  shadowColor:
+                                                      Colors.transparent,
+                                                  backgroundColor: Colors.red,
+                                                  padding: EdgeInsets.all(
+                                                    screenWidth(context) * 0.02,
+                                                  ),
+                                                ),
+                                                onPressed: () {
+                                                  favorite.add(product);
+                                                  print(favorite.items.length);
+                                                },
+                                                child: Icon(
+                                                  color: Color.fromARGB(
+                                                    255,
+                                                    255,
+                                                    255,
+                                                    255,
+                                                  ),
+                                                  Icons.favorite,
+                                                  size:
+                                                      screenWidth(context) *
+                                                      0.06,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              );
+                                            },
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ],
