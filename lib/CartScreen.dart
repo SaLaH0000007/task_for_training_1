@@ -80,19 +80,6 @@ class _CartScreenState extends State<CartScreen> {
         iconTheme: const IconThemeData(color: Colors.black),
       ),
 
-      // body: Center(
-      //   child: Column(
-      //     children: [
-      //       SizedBox(height: screenHeight(context) * 0.02),
-      //       Text(
-      //         "${cart.length} Items in your Cart",
-      //         style: TextStyle(
-      //           fontSize: (screenWidth(context) * 0.06).clamp(18.0, 28.0),
-      //         ),
-      //       ),
-      //     ],
-      //   ),
-      // ),
       body: cartItems.isEmpty
           ? const Center(child: Text("Your cart is empty"))
           : Padding(
