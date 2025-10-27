@@ -3,7 +3,7 @@ import 'package:task_for_training_1/main.dart';
 import 'package:task_for_training_1/product_model.dart';
 
 class CartScreen extends StatefulWidget {
-  List<Product> cartItems = [];
+  final List<Product> cartItems;
 
   CartScreen({super.key, required this.cartItems});
 
