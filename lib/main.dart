@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:task_for_training_1/FavoritesScreen.dart';
 import 'package:task_for_training_1/home_page.dart';
 import 'package:task_for_training_1/mobel/favorite.dart';
-import 'package:task_for_training_1/product_model.dart';
 import 'package:task_for_training_1/splash_screen.dart';
 import 'package:provider/provider.dart';
 
