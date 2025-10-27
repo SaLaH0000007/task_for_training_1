@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:task_for_training_1/main.dart';
-import 'package:task_for_training_1/mobel/favorite.dart';
+import 'package:task_for_training_1/model/favorite.dart';
 import 'api_service.dart';
 import 'package:task_for_training_1/CartScreen.dart';
 import 'product_model.dart';

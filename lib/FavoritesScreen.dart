@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:task_for_training_1/main.dart';
-import './mobel/favorite.dart';
+import './model/favorite.dart';
 
 class FavoritesScreen extends StatefulWidget {
   FavoritesScreen({super.key});
