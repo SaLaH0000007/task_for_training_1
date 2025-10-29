@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:task_for_training_1/main.dart';
-import './model/favorite.dart';
+import './model/Favorite.dart';
+import 'model/screens.dart';
 
 class FavoritesScreen extends StatefulWidget {
   FavoritesScreen({super.key});
@@ -15,7 +16,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<favorite>(
+    return Consumer<Favorite>(
       builder: (context, favoriteP, child) {
         return Scaffold(
           appBar: AppBar(
@@ -31,15 +32,67 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               style: TextStyle(
                 fontFamily: "Inter",
                 color: Colors.white,
-                fontSize: (screenWidth(context) * 0.05).clamp(16.0, 22.0),
+                fontSize: (screenWidth(context) * 0.07),
                 fontWeight: FontWeight.w600,
               ),
             ),
           ),
 
           body: favoriteP.isEmpty()
-              ? const Center(child: Text("Your favorite is empty"))
-              : Consumer<favorite>(
+              ? Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "Your Favorite is empty",
+                        style: TextStyle(
+                          fontSize: screenWidth(context) * 0.06,
+                          color: Color(0xFF005887),
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsetsDirectional.all(
+                          screenHeight(context) * 0.04,
+                        ),
+                        child: Container(
+                          height: screenHeight(context) * 0.06,
+                          width: screenWidth(context) * 0.5,
+                          child: ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Color(0xFF006699),
+                              shadowColor: Colors.transparent,
+                            ),
+                            onPressed: () {
+                              Provider.of<NavProvider>(
+                                context,
+                                listen: false,
+                              ).changeIndex(0);
+                            },
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Text(
+                                  "Shopping",
+                                  style: TextStyle(
+                                    fontSize: screenWidth(context) * 0.06,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.shopping_cart,
+                                  color: Colors.white,
+                                  size: screenWidth(context) * 0.06,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : Consumer<Favorite>(
                   builder: (context, favorite, child) {
                     return ListView.builder(
                       itemCount: favorite.items.length,

@@ -2,7 +2,7 @@ import 'package:task_for_training_1/product_model.dart';
 
 import 'package:flutter/material.dart';
 
-class favorite with ChangeNotifier {
+class Favorite with ChangeNotifier {
   List<Product> _items = [];
 
   List<Product> get items => _items;
