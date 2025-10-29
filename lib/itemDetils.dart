@@ -133,7 +133,7 @@ class _ItemState extends State<Item> {
 
                               child: IconButton(
                                 onPressed: () {
-                                  favorite.add(item);
+                                  cart.addItem(item);
                                   Navigator.pop(context);
                                 },
                                 icon: Icon(

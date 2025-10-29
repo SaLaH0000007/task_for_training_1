@@ -71,20 +71,31 @@ class _MyAppState extends State<MyApp> {
                   child: Provider.of<Favorite>(context).items.isEmpty
                       ? Container()
                       : Container(
-                          width: screenWidth(context) * 0.03,
-                          height: screenHeight(context) * 0.02,
+                          width: screenWidth(context) * 0.032,
+                          height: screenHeight(context) * 0.022,
                           decoration: BoxDecoration(
                             color: Colors.red,
                             shape: BoxShape.circle,
                           ),
                           child: Center(
-                            child: Text(
-                              "${Provider.of<Favorite>(context).items.length}",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: screenWidth(context) * 0.03,
-                              ),
-                            ),
+                            child:
+                                Provider.of<Favorite>(context).items.length > 9
+                                ? Text(
+                                    "9+",
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: screenWidth(context) * 0.024,
+                                    ),
+                                  )
+                                : Text(
+                                    "${Provider.of<Favorite>(context).items.length}",
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: screenWidth(context) * 0.03,
+                                    ),
+                                  ),
                           ),
                         ),
                   right: 0,
@@ -103,20 +114,30 @@ class _MyAppState extends State<MyApp> {
                   child: Provider.of<Cart>(context).items.isEmpty
                       ? Container()
                       : Container(
-                          width: screenWidth(context) * 0.03,
-                          height: screenHeight(context) * 0.02,
+                          width: screenWidth(context) * 0.032,
+                          height: screenHeight(context) * 0.022,
                           decoration: BoxDecoration(
                             color: Colors.red,
                             shape: BoxShape.circle,
                           ),
                           child: Center(
-                            child: Text(
-                              "${Provider.of<Cart>(context).itemCount}",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: screenWidth(context) * 0.03,
-                              ),
-                            ),
+                            child: Provider.of<Cart>(context).itemCount > 9
+                                ? Text(
+                                    "9+",
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: screenWidth(context) * 0.024,
+                                    ),
+                                  )
+                                : Text(
+                                    "${Provider.of<Cart>(context).itemCount}",
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: screenWidth(context) * 0.03,
+                                    ),
+                                  ),
                           ),
                         ),
                   right: 0,

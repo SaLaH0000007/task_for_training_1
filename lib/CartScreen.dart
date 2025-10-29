@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:task_for_training_1/main.dart';
-import 'package:task_for_training_1/product_model.dart';
 import 'model/Cart.dart';
-import 'home_page.dart';
 import 'package:provider/provider.dart';
 
 import 'model/screens.dart';
