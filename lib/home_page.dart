@@ -288,12 +288,12 @@ class _Home_PageState extends State<Home_Page> {
                     physics: const NeverScrollableScrollPhysics(),
 
                     gridDelegate:
-                    const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                      childAspectRatio: 0.65,
-                    ),
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                          childAspectRatio: 0.65,
+                        ),
                     itemBuilder: (context, index) {
                       final product = products[index];
 
@@ -356,73 +356,161 @@ class _Home_PageState extends State<Home_Page> {
                                       Container(
                                         child: Row(
                                           mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                              MainAxisAlignment.spaceBetween,
                                           crossAxisAlignment:
-                                          CrossAxisAlignment.center,
+                                              CrossAxisAlignment.center,
 
                                           children: [
-                                            Consumer<Cart>(builder: (context,cart,child){return  ElevatedButton(
-                                              style: ElevatedButton.styleFrom(
-                                                shape: const CircleBorder(),
-                                                shadowColor:
-                                                Colors.transparent,
-                                                backgroundColor: Color(
-                                                  0xFF006699,
-                                                ),
-                                                padding: EdgeInsets.all(
-                                                  screenWidth(context) * 0.02,
-                                                ),
-                                              ),
-                                              onPressed: () {
-                                                cart.addItem(product);
+                                            Consumer<Cart>(
+                                              builder: (context, cart, child) {
+                                                return ElevatedButton(
+                                                  style:
+                                                      ElevatedButton.styleFrom(
+                                                        shape:
+                                                            const CircleBorder(),
+                                                        shadowColor:
+                                                            Colors.transparent,
+                                                        backgroundColor: Color(
+                                                          0xFF006699,
+                                                        ),
+                                                        padding: EdgeInsets.all(
+                                                          screenWidth(context) *
+                                                              0.02,
+                                                        ),
+                                                      ),
+                                                  onPressed: () {
+                                                    cart.addItem(product);
 
-                                                ScaffoldMessenger.of(
-                                                  context,
-                                                ).showSnackBar(
-                                                  const SnackBar(
-                                                    content: Text(
-                                                      'Added successfully into Cart ✅',
+                                                    ScaffoldMessenger.of(
+                                                      context,
+                                                    ).showSnackBar(
+                                                      SnackBar(
+                                                        duration: Duration(
+                                                          seconds: 1,
+                                                        ),
+                                                        padding: EdgeInsets.all(
+                                                          screenWidth(context) *
+                                                              0.02,
+                                                        ),
+
+                                                        behavior:
+                                                            SnackBarBehavior
+                                                                .floating,
+
+                                                        backgroundColor: Color(
+                                                          0xFF006699,
+                                                        ),
+                                                        content: Row(
+                                                          children: [
+                                                            Text(
+                                                              'Added successfully into Cart ',
+                                                              style: TextStyle(
+                                                                fontSize:
+                                                                    screenWidth(
+                                                                      context,
+                                                                    ) *
+                                                                    0.04,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w800,
+                                                              ),
+                                                            ),
+                                                            Icon(
+                                                              Icons
+                                                                  .shopping_cart,
+                                                              color:
+                                                                  Colors.white,
+                                                              size:
+                                                                  screenWidth(
+                                                                    context,
+                                                                  ) *
+                                                                  0.045,
+                                                            ),
+                                                            //Text("✅",style: TextStyle(fontSize: screenWidth(context)*0.04,color: Colors.white),)
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    );
+                                                  },
+                                                  child: Icon(
+                                                    color: Color.fromARGB(
+                                                      255,
+                                                      255,
+                                                      255,
+                                                      255,
                                                     ),
+                                                    Icons.add_shopping_cart,
+                                                    size:
+                                                        screenWidth(context) *
+                                                        0.06,
+                                                    fontWeight: FontWeight.w500,
                                                   ),
                                                 );
                                               },
-                                              child: Icon(
-                                                color: Color.fromARGB(
-                                                  255,
-                                                  255,
-                                                  255,
-                                                  255,
-                                                ),
-                                                Icons.add_shopping_cart,
-                                                size:
-                                                screenWidth(context) *
-                                                    0.06,
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            );}),
+                                            ),
                                             Consumer<Favorite>(
                                               builder: (context, favorite, child) {
                                                 return ElevatedButton(
-                                                  style: ElevatedButton.styleFrom(
-                                                    shape:
-                                                    const CircleBorder(),
-                                                    shadowColor:
-                                                    Colors.transparent,
-                                                    backgroundColor:
-                                                    Colors.red,
-                                                    padding: EdgeInsets.all(
-                                                      screenWidth(context) *
-                                                          0.02,
-                                                    ),
-                                                  ),
+                                                  style:
+                                                      ElevatedButton.styleFrom(
+                                                        shape:
+                                                            const CircleBorder(),
+                                                        shadowColor:
+                                                            Colors.transparent,
+                                                        backgroundColor:
+                                                            Colors.red,
+                                                        padding: EdgeInsets.all(
+                                                          screenWidth(context) *
+                                                              0.02,
+                                                        ),
+                                                      ),
                                                   onPressed: () {
                                                     favorite.add(product);
                                                     ScaffoldMessenger.of(
                                                       context,
                                                     ).showSnackBar(
-                                                      const SnackBar(
-                                                        content: Text(
-                                                          'Added successfully into Favorite ✅',
+                                                      SnackBar(
+                                                        duration: Duration(
+                                                          seconds: 1,
+                                                        ),
+                                                        padding: EdgeInsets.all(
+                                                          screenWidth(context) *
+                                                              0.02,
+                                                        ),
+
+                                                        behavior:
+                                                            SnackBarBehavior
+                                                                .floating,
+
+                                                        backgroundColor: Color(
+                                                          0xFF006699,
+                                                        ),
+                                                        content: Row(
+                                                          children: [
+                                                            Text(
+                                                              'Added successfully into Favorite ',
+                                                              style: TextStyle(
+                                                                fontSize:
+                                                                    screenWidth(
+                                                                      context,
+                                                                    ) *
+                                                                    0.04,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w800,
+                                                              ),
+                                                            ),
+                                                            Icon(
+                                                              Icons.favorite,
+                                                              color: Colors.red,
+                                                              size:
+                                                                  screenWidth(
+                                                                    context,
+                                                                  ) *
+                                                                  0.045,
+                                                            ),
+                                                            //Text("✅",style: TextStyle(fontSize: screenWidth(context)*0.04,color: Colors.white),)
+                                                          ],
                                                         ),
                                                       ),
                                                     );
@@ -436,10 +524,9 @@ class _Home_PageState extends State<Home_Page> {
                                                     ),
                                                     Icons.favorite,
                                                     size:
-                                                    screenWidth(context) *
+                                                        screenWidth(context) *
                                                         0.06,
-                                                    fontWeight:
-                                                    FontWeight.w500,
+                                                    fontWeight: FontWeight.w500,
                                                   ),
                                                 );
                                               },
