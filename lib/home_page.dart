@@ -151,7 +151,7 @@ class _Home_PageState extends State<Home_Page> {
                             ),
                           ),
                           Text(
-                            'Brisbane, Queensland',
+                            'Egypt, Queensland',
                             style: TextStyle(
                               color: Colors.black87,
                               fontSize: screenWidth(context) * 0.035,
