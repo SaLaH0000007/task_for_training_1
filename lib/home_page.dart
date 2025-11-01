@@ -256,6 +256,11 @@ class _Home_PageState extends State<Home_Page> {
                             ),
                           ),
                           SizedBox(height: screenHeight(context) * 0.0067),
+
+
+
+
+
                           Text(
                             brand['name']!,
                             style: TextStyle(
